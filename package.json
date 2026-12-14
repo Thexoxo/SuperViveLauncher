@@ -1,0 +1,19 @@
+{
+  "name": "supervive-revive-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SUPERVIVE Revive launcher: one window that does every setup step, on Windows and Linux, without Steam.",
+  "scripts": {
+    "dev": "bun src/main.ts",
+    "build": "bun build.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "yauzl": "^3"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/yauzl": "^3.4.0"
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SUPERVIVE Revive</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<div class="win">
+  <!-- ============ sidebar ============ -->
+  <nav class="side">
+    <div class="clock"><b id="clock">--:--</b><span id="tz">time</span></div>
+    <button class="nav on" data-panel="" title="Play"><i class="ic ic-play"></i><span>Play</span></button>
+    <button class="nav" data-panel="account" title="Account"><i class="ic ic-user"></i><span>Account</span></button>
+    <button class="nav" data-panel="journal" title="Log"><i class="ic ic-log"></i><span>Log</span><em class="dot-badge" id="logBadge" hidden></em></button>
+    <div class="side-fill"></div>
+    <button class="nav" data-panel="settings" title="Settings"><i class="ic ic-gear"></i><span>Settings</span></button>
+  </nav>
+
+  <!-- ============ stage ============ -->
+  <main class="stage">
+    <div class="art">
+      <div class="sky"></div><div class="slash s1"></div><div class="slash s2"></div><div class="slash s3"></div>
+      <div class="glow g1"></div><div class="glow g2"></div><div class="grain"></div><div class="vignette"></div>
+    </div>
+
+    <header class="brand">
+      <div class="word">SUPERVIVE</div>
+      <div class="sub"><span></span>REVIVE<span></span></div>
+    </header>
+
+    <section class="tiles">
+      <div class="tile" id="tileServer"><small>Server</small><b id="tServer">…</b><p id="tServerSub">connecting…</p></div>
+      <div class="tile" id="tileGame"><small>Game</small><b id="tGame">…</b><p id="tGameSub"></p></div>
+      <div class="tile" id="tileAccount"><small>Account</small><b id="tAccount">…</b><p id="tAccountSub"></p></div>
+    </section>
+
+    <footer class="dock">
+      <div class="dock-left">
+        <div class="chip" id="platformChip">…</div>
+        <div class="btn-row">
+          <button class="big" id="btnMain" disabled><span id="mainLabel">…</span></button>
+          <div class="lights">
+            <div class="light" id="lServer"><i></i><span>Revive server: …</span></div>
+            <div class="light" id="lGame"><i></i><span>Game: …</span></div>
+            <div class="light" id="lAccount"><i></i><span>Account: …</span></div>
+          </div>
+        </div>
+        <div class="progress" id="progress" hidden><div class="bar"><i id="progressBar"></i></div><div class="ptxt"><span id="progressTxt"></span><a id="progressAct" href="#" hidden></a></div></div>
+        <div class="under" id="under"></div>
+      </div>
+      <div class="ver" id="ver">Launcher … · Game 2.0.4</div>
+    </footer>
+
+    <!-- ============ panels ============ -->
+    <aside class="panel" id="panel-account" hidden>
+      <h2>Account</h2>
+      <div id="accIn" hidden>
+        <div class="me"><div class="avatar" id="avatar">?</div><div><b id="meName">—</b><small>Zandy ID account</small></div></div>
+        <div class="field"><label>Password (to play on another PC)</label>
+          <div class="secret"><input id="secret" type="password" readonly value="••••••••"><button class="sm" id="btnShowSecret">Show</button><button class="sm" id="btnCopySecret">Copy</button></div>
+          <p class="note" id="secretNote"></p>
+        </div>
+        <button class="sm danger" id="btnLogout">Log out</button>
+      </div>
+      <div id="accOut" hidden>
+        <p class="lead">A username is all you need. No Steam account, no email.</p>
+        <button class="sm" id="btnOpenAccount">Pick my username</button>
+      </div>
+    </aside>
+
+    <aside class="panel wide" id="panel-journal" hidden>
+      <h2>Log <span class="tabs"><button class="tab on" data-tab="launcher">Launcher</button><button class="tab" data-tab="game">Game</button><button class="tab" data-tab="steps">Steps</button></span></h2>
+      <div class="lines" id="linesLauncher"></div>
+      <div class="lines" id="linesGame" hidden></div>
+      <ul class="steps" id="steps" hidden></ul>
+      <div class="row"><button class="sm" id="btnUpload">Send my logs to Zandy</button><button class="sm" data-open="logs">Open game logs</button></div>
+    </aside>
+
+    <aside class="panel" id="panel-settings" hidden>
+      <h2>Settings</h2>
+      <div class="field"><label>Game folder</label>
+        <div class="secret"><input id="sGameDir" readonly><button class="sm" id="btnPickGame">Change</button></div></div>
+      <div class="field two">
+        <div><label>Width</label><input id="sResX" type="number" min="640"></div>
+        <div><label>Height</label><input id="sResY" type="number" min="480"></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="sWindowed"><span></span>Windowed mode</label>
+      <details>
+        <summary>Advanced</summary>
+        <div class="field"><label>Server</label><input id="sServer"></div>
+        <div class="field linux-only"><label>Runtime (Linux)</label>
+          <select id="sRuntime"><option value="auto">Automatic</option><option value="umu">umu-run (Proton)</option><option value="wine">wine</option></select></div>
+        <div class="field linux-only"><label>Custom Proton (optional)</label><input id="sProton" placeholder="path to a Proton folder"></div>
+        <label class="switch"><input type="checkbox" id="sNetLogs"><span></span>Detailed network logs</label>
+        <label class="switch linux-only"><input type="checkbox" id="sUe4ss"><span></span>Load UE4SS (experimental, crashes under Proton)</label>
+      </details>
+      <div class="row">
+        <button class="sm primary" id="btnSave">Save</button>
+        <button class="sm" id="btnRepair">Verify and repair</button>
+      </div>
+      <div class="row"><button class="sm" data-open="game">Game folder</button><button class="sm" data-open="launcher">Launcher folder</button></div>
+    </aside>
+  </main>
+</div>
+
+<!-- ============ username dialog ============ -->
+<div class="veil" id="accModal" hidden>
+  <form class="dialog" id="accForm" autocomplete="off">
+    <h3 id="accTitle">Pick your username</h3>
+    <p class="lead" id="accLead">This is the name other players will see in game. Only once.</p>
+    <input id="fUser" placeholder="Username" maxlength="24" spellcheck="false">
+    <input id="fPass" type="password" placeholder="Password" hidden>
+    <div class="err" id="accErr"></div>
+    <button class="big small-big" id="accGo" type="submit">LET'S GO</button>
+    <div class="dlg-links"><a href="#" id="accSwitch">I already have an account</a><a href="#" id="accCancel">Cancel</a></div>
+  </form>
+</div>
+
+<!-- ============ simple dialog ============ -->
+<div class="veil" id="modal" hidden>
+  <div class="dialog">
+    <h3 id="mTitle"></h3>
+    <p class="lead" id="mText"></p>
+    <input id="mInput" hidden>
+    <div class="row end"><button class="sm" id="mCancel">Cancel</button><button class="sm primary" id="mOk">OK</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
